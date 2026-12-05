@@ -1,0 +1,64 @@
+* { box-sizing: border-box; }
+:root { --navy: #102a43; --blue: #2563eb; --muted: #64748b; --line: #e7edf5; }
+body {
+  margin: 0; min-height: 100vh; font-family: "DM Sans", Arial, sans-serif;
+  color: var(--navy); background: radial-gradient(circle at 50% 0%, #eaf2ff 0, #f7f9fd 48%, #f5f7fb 100%);
+}
+.page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 72px 0 34px; }
+.intro { text-align: center; margin-bottom: 48px; }
+.eyebrow { color: var(--blue); font-size: 11px; letter-spacing: 2.4px; font-weight: 800; }
+h1 { margin: 14px 0 10px; font-size: clamp(34px, 5vw, 52px); letter-spacing: -2px; line-height: 1.1; }
+h1 span { color: var(--blue); }
+.intro > p { margin: 0; color: var(--muted); font-size: 15px; }
+.billing { display: inline-flex; gap: 5px; margin-top: 28px; padding: 5px; border: 1px solid #e1e8f2; border-radius: 13px; background: white; box-shadow: 0 5px 20px #1e3a5f0c; }
+.billing-btn { border: 0; border-radius: 9px; padding: 10px 16px; background: transparent; color: #64748b; font: inherit; font-weight: 700; cursor: pointer; }
+.billing-btn.active { color: white; background: var(--navy); }
+.save { margin-left: 5px; color: #16a36a; font-size: 10px; }
+.billing-btn.active .save { color: #b8f3d8; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); align-items: stretch; gap: 22px; }
+.card { position: relative; padding: 30px 27px; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: 0 12px 35px #19395f0d; transition: transform .25s ease, box-shadow .25s ease; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px #19395f1c; }
+.card.popular { border: 2px solid var(--blue); transform: scale(1.025); box-shadow: 0 16px 40px #2563eb18; }
+.card.popular:hover { transform: scale(1.025) translateY(-6px); }
+.ribbon { position: absolute; top: 0; right: 22px; padding: 7px 12px; color: white; background: var(--blue); border-radius: 0 0 9px 9px; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+.plan-top { min-height: 132px; }
+.icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; font-weight: 800; margin-bottom: 17px; }
+.starter { color: #0f766e; background: #ccfbf1; }
+.pro { color: #1d4ed8; background: #dbeafe; }
+.team { color: #7c3aed; background: #ede9fe; }
+h2 { margin: 0 0 5px; font-size: 21px; }
+.description { margin: 0; color: var(--muted); font-size: 13px; }
+.price-line { display: flex; align-items: flex-start; gap: 4px; margin-top: 18px; }
+.currency { margin-top: 7px; font-size: 19px; font-weight: 700; }
+.price { font-size: 43px; line-height: 1; font-weight: 800; letter-spacing: -2px; }
+.unit { margin: 5px 0 20px; color: var(--muted); font-size: 12px; }
+.cta { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 13px 15px; border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: 800; transition: background .2s ease, transform .2s ease; }
+.cta:hover { transform: translateY(-2px); }
+.secondary { color: var(--navy); border: 1px solid #dce5f0; background: #fff; }
+.secondary:hover { background: #f4f7fc; }
+.primary { color: white; background: var(--blue); border: 1px solid var(--blue); }
+.primary:hover { background: #1d4ed8; }
+.cta span { font-size: 19px; }
+.divider { height: 1px; background: var(--line); margin: 25px 0 20px; }
+.features-title { margin: 0 0 15px; color: #94a3b8; font-size: 9px; letter-spacing: 1.4px; font-weight: 800; }
+.features { display: grid; gap: 13px; margin: 0; padding: 0; list-style: none; color: #475569; font-size: 12px; }
+.features li::first-letter { color: #16a36a; }
+footer { margin-top: 42px; text-align: center; color: #94a3b8; font-size: 11px; }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; border-radius: 5px; }
+@media (max-width: 800px) {
+  .page { padding-top: 48px; }
+  .plans { grid-template-columns: 1fr; gap: 18px; }
+  .card.popular { order: -1; transform: none; }
+  .card.popular:hover { transform: translateY(-6px); }
+  .plan-top { min-height: auto; }
+}
+@media (max-width: 420px) {
+  .page { width: min(100% - 26px, 420px); padding-top: 38px; }
+  .card { padding: 25px 22px; }
+  .intro { margin-bottom: 32px; }
+  .billing-btn { padding: 9px 11px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+  .card:hover, .card.popular:hover, .cta:hover { transform: none; }
+}
